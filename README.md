@@ -1,47 +1,121 @@
 # HoloNeV
 
-Unity project and benchmark data for the paper:
+Mixed-reality visualisation of a full-scale mouse hippocampal CA1 model on Microsoft HoloLens 2.
+
+HoloNeV reads the 288,027 soma positions of the CA1 scaffold model from a CSV file, draws them on a workstation GPU with indirect instancing (one `DrawMeshInstancedIndirect` call per eye), and streams the rendered frames to the headset through Holographic Remoting. The model appears as a hologram anchored in the room, and the user can walk around it.
+
+This repository contains the Unity project, the position file and the benchmark logs used in:
 
 > S. A. Mirani, P. Memon, P. Enrico, L. L. Bologna, M. Ali, M. Migliore, S. M. G. Solinas.
-> *HoloNeV: Interactive Mixed-Reality Visualisation of a Full-Scale Mouse Hippocampal CA1 Point Cloud.* Electronics (MDPI), under review.
+> HoloNeV: Interactive Mixed-Reality Visualisation of a Full-Scale Mouse Hippocampal CA1 Point Cloud.
+> Submitted to *Electronics* (MDPI), 2026.
 
-HoloNeV loads the 288,027 soma positions of a full-scale mouse CA1 scaffold model from a CSV file, draws them with GPU indirect instancing (one `DrawMeshInstancedIndirect` call per eye) on a workstation, and streams the frames to a Microsoft HoloLens 2 through Holographic Remoting.
+<p align="center">
+  <img src="docs/hologram.jpg" alt="CA1 hologram seen through the HoloLens 2" width="420">
+</p>
 
-## Contents
+<p align="center">
+  <img src="docs/pipeline.png" alt="HoloNeV data pipeline" width="820">
+</p>
 
-| Folder | What it is |
-|---|---|
-| `unity_project/` | The Unity project used for all measurements in the paper |
-| `unity_project/Assets/Scripts/` | `NeuronDataLoader.cs` (CSV loading, centring, scaling), `NeuronRenderer.cs` (GPU buffer and indirect draw), `NeuronController.cs` (placement and R/H/J keyboard controls), `PerformanceBenchmark.cs` (benchmark sweep) |
-| `unity_project/Assets/Resources/` | `NeuronVisualizationShaderURP.shader` and its material |
-| `unity_project/Assets/Scenes/HoloNeV.unity` | The scene, with the parameter values used in the paper |
-| `unity_project/Assets/Dataset/network.csv` | 288,027 soma positions (ID, X, Y, Z in µm, no header) |
-| `benchmark_logs/` | Raw per-frame and summary CSVs of the three benchmark runs and a README describing them |
+## Repository layout
+
+```
+unity_project/
+  Assets/Scripts/      NeuronDataLoader.cs      CSV loading, centring and scaling
+                       NeuronRenderer.cs        GPU buffer and indirect draw
+                       NeuronController.cs      placement and keyboard controls
+                       PerformanceBenchmark.cs  benchmark sweep and logging
+  Assets/Resources/    NeuronVisualizationShaderURP.shader and material
+  Assets/Scenes/       HoloNeV.unity (parameter values used in the paper)
+  Assets/Dataset/      network.csv (288,027 soma positions)
+  Packages/            package manifest and Mixed Reality packages
+benchmark_logs/        per-frame and summary CSV files of the benchmark runs
+docs/                  figures shown on this page
+```
 
 ## Requirements
 
-- Unity **2022.3.20f1** (open the project with exactly this version to avoid an upgrade)
-- Windows with a Direct3D 11 GPU (tested on an NVIDIA RTX A5500)
-- For the headset: Microsoft HoloLens 2 with the Holographic Remoting Player, on the same network
-- Packages (resolved from `Packages/manifest.json`; the Mixed Reality packages are included as `.tgz` files in `Packages/MixedReality/`): URP 14.0.10, OpenXR 1.10.0, Microsoft Mixed Reality OpenXR 1.11.2, MRTK 2.8.3. CsvHelper 30.0.1 is in `Assets/Plugins/`.
+| | |
+|---|---|
+| Unity | 2022.3.20f1 (LTS) |
+| Render pipeline | URP 14.0.10, Direct3D 11 |
+| XR | OpenXR Plugin 1.10.0, Mixed Reality OpenXR Plugin 1.11.2, MRTK 2.8.3 |
+| Other | CsvHelper 30.0.1 (included in `Assets/Plugins`) |
+| Headset | Microsoft HoloLens 2 with the Holographic Remoting Player |
 
-## Running
+The project was developed and measured on Windows 11 with an Intel Xeon W-2265, 72 GB RAM and an NVIDIA RTX A5500. The Mixed Reality packages are included as `.tgz` files in `unity_project/Packages/MixedReality`, so the project resolves without the Mixed Reality Feature Tool.
 
-1. Open `unity_project/` in Unity 2022.3.20f1 and open `Assets/Scenes/HoloNeV.unity`.
-2. Press Play. The benchmark component in the scene starts automatically (it sweeps the neuron counts, meshes and interaction states and writes the logs); disable it for interactive use. Keys: **R** toggles rotation (30°/s), **H** / **J** scale up / down.
-3. To view on the HoloLens 2: start the Holographic Remoting Player on the headset; in Edit → Project Settings → XR Plug-in Management → OpenXR (Windows standalone tab), enable **Holographic Remoting for Play Mode** (disabled by default) and enter the headset's IP address; then press Play.
-4. Frame-timing statistics (Player settings → Frame Timing Stats) are enabled so that the benchmark can read GPU times.
+## Getting started
 
-The parameter values used in the paper (scale factor 1e-4, point size 0.001, random sampling for subsets, settle/warm-up/measure 1.5/1/5 s, the neuron counts) are stored in the scene and override the script defaults.
+1. Clone the repository and open `unity_project` with Unity 2022.3.20f1.
+2. Open `Assets/Scenes/HoloNeV.unity`.
+3. Press Play. The point cloud is placed about 1.5 m in front of the camera.
+
+To view the model on the HoloLens 2:
+
+1. Start the Holographic Remoting Player on the headset and note the IP address it shows.
+2. In Unity, open Edit > Project Settings > XR Plug-in Management > OpenXR and enable *Holographic Remoting for Play Mode*. Enter the IP address of the headset.
+3. Press Play. The workstation and the headset must be on the same network; a 5 GHz WiFi link is recommended.
+
+### Controls
+
+| Key | Action |
+|---|---|
+| R | start or stop rotation (30 degrees per second) |
+| H | scale up (step 0.05, maximum 5.0) |
+| J | scale down (step 0.05, minimum 0.1) |
+
+Head movement changes the viewpoint. Hand tracking is not used in this version.
+
+### Parameters
+
+The values used in the paper are stored in the scene and take precedence over the defaults in the scripts.
+
+| Parameter | Value |
+|---|---|
+| Position scale | 1e-4 (micrometres to Unity units) |
+| Point size | 0.001 |
+| Instance mesh | cube (24 vertices); a sphere (515 vertices) is used for comparison |
+| Subset sampling | uniform random |
 
 ## Benchmark
 
-`PerformanceBenchmark.cs` sweeps neuron counts (100 to 288,027), two instance meshes (cube, sphere) and three interaction states (static, rotation, scaling), and writes per-frame and summary CSVs to `Application.persistentDataPath/Benchmark`. See `benchmark_logs/README.txt` for which file corresponds to which table in the paper.
+`PerformanceBenchmark.cs` is attached to the scene and starts when Play is pressed. Disable the component for normal use.
+
+The sweep covers six neuron counts (100, 1,000, 10,000, 50,000, 100,000 and 288,027), two instance meshes (cube and sphere) and three states (static, rotation and scaling). Each condition has a 1.5 s settle time, a 1 s warm-up and a 5 s measurement window. Frame time, CPU main-thread time, GPU time and GPU memory are read from the Unity `FrameTimingManager` and Profiler and written to `Application.persistentDataPath/Benchmark`. Frame Timing Stats must stay enabled in the Player settings.
+
+The logs of the runs reported in the paper are in `benchmark_logs`; `benchmark_logs/README.txt` lists which file belongs to which table. For the full dataset with the cube mesh:
+
+| Configuration | GPU time per frame | Frame rate |
+|---|---|---|
+| Workstation, single view | 1.52 ms | 446 FPS |
+| HoloLens 2 connected, stereo | 3.67 ms | 60 FPS (paced by the headset display) |
+
+All measurements were taken in Unity Editor play mode on the workstation. Nothing was logged on the headset.
 
 ## Data
 
-`network.csv` was generated from the mouse CA1 scaffold model of Gandolfi et al. (2022), whose code is available on the EBRAINS Knowledge Graph (Scaffold model of mouse CA1 hippocampus, v1.0-modeldb).
+`unity_project/Assets/Dataset/network.csv` has one row per neuron with the columns ID, X, Y, Z (micrometres, no header). The positions were generated from the mouse CA1 scaffold model of Gandolfi et al.:
+
+> D. Gandolfi, J. Mapelli, S. Solinas, R. De Schepper, A. Geminiani, C. Casellato, E. D'Angelo, M. Migliore.
+> A realistic morpho-anatomical connection strategy for modelling full-scale point-neuron microcircuits.
+> *Scientific Reports* 12, 13864 (2022). https://doi.org/10.1038/s41598-022-18024-y
+
+Any CSV file with the same four columns can be loaded by changing the file path on the `NeuronDataLoader` component. Only the CA1 file has been tested.
+
+## Citation
+
+If you use this code or the benchmark data, please cite the paper above. A BibTeX entry will be added here when the article is published.
 
 ## Licence
 
-The authors' own code and documentation are released under the MIT licence (see `LICENSE`). Third-party packages keep their own licences; see `THIRD_PARTY_NOTICES.md`.
+The code written for HoloNeV is released under the MIT licence (see `LICENSE`). Third-party packages are redistributed under their own licences, listed in `NOTICE`.
+
+## Funding
+
+This work was funded by the project IR00011 EBRAINS-Italy, European Union NextGenerationEU (CUP B51E22000150006), and by the Italian MUR through the FeNeL project, PNRR M4.C2.1.1, PRIN 2022 No. 2022JE5SK2 (CUP J53D23000730006).
+
+## Contact
+
+Sergio M. G. Solinas, University of Sassari: smgsolinas@uniss.it

@@ -1,0 +1,46 @@
+HoloNeV
+Copyright (c) 2026 Safeer Ali Mirani, Pirah Memon, Paolo Enrico, Luca Leonardo Bologna,
+Maqsood Ali, Michele Migliore, Sergio M.G. Solinas
+
+The MIT licence in LICENSE applies to the files written for HoloNeV: the scripts in
+unity_project/Assets/Scripts, the shader and material in unity_project/Assets/Resources,
+the scene, the documentation and the benchmark logs.
+
+The following third-party components are redistributed unchanged under their own
+licences. The licence text of each package is included in the package itself.
+
+  Mixed Reality Toolkit 2.8.3 (foundation, extensions, standard assets, tools)
+      unity_project/Packages/MixedReality
+      Microsoft Corporation, MIT licence
+
+  Mixed Reality OpenXR Plugin 1.11.2
+      unity_project/Packages/MixedReality
+      Microsoft Corporation, see the licence file in the package
+
+  MRTK Graphics Tools 0.5.12
+      unity_project/Packages/MixedReality
+      Microsoft Corporation, MIT licence
+
+  MRTK3 core, standard assets and tools
+      unity_project/Packages/MixedReality
+      Mixed Reality Toolkit Organization, BSD 3-Clause licence
+
+  MRTK shaders and generated assets
+      unity_project/Assets/MRTK, unity_project/Assets/MixedRealityToolkit.Generated
+      Microsoft Corporation, MIT licence
+
+  CsvHelper 30.0.1
+      unity_project/Assets/Plugins/CsvHelper.dll
+      Josh Close, MS-PL or Apache 2.0 licence
+
+  TextMesh Pro resources
+      unity_project/Assets/TextMesh Pro
+      Unity Technologies, Unity Companion Licence
+      Liberation Sans font, SIL Open Font Licence
+
+Data
+
+  unity_project/Assets/Dataset/network.csv contains soma positions generated from the
+  mouse hippocampal CA1 scaffold model of Gandolfi et al., Scientific Reports 12:13864
+  (2022), https://doi.org/10.1038/s41598-022-18024-y. Please cite that paper when using
+  the positions.
