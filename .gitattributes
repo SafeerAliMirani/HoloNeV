@@ -9,3 +9,4 @@
 *.asset text eol=lf
 *.unity text eol=lf
 *.meta text eol=lf
+*.gif binary

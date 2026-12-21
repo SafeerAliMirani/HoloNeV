@@ -1,5 +1,9 @@
 # HoloNeV
 
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+![Unity 2022.3 LTS](https://img.shields.io/badge/Unity-2022.3%20LTS-black.svg)
+![Platform: HoloLens 2](https://img.shields.io/badge/platform-HoloLens%202-lightgrey.svg)
+
 Mixed-reality visualisation of a full-scale mouse hippocampal CA1 model on Microsoft HoloLens 2.
 
 HoloNeV reads the 288,027 soma positions of the CA1 scaffold model from a CSV file, draws them on a workstation GPU with indirect instancing (one `DrawMeshInstancedIndirect` call per eye), and streams the rendered frames to the headset through Holographic Remoting. The model appears as a hologram anchored in the room, and the user can walk around it.
@@ -11,7 +15,8 @@ This repository contains the Unity project, the position file and the benchmark 
 > Submitted to *Electronics* (MDPI), 2026.
 
 <p align="center">
-  <img src="docs/hologram.jpg" alt="CA1 hologram seen through the HoloLens 2" width="420">
+  <img src="docs/demo.gif" alt="Walking around the CA1 hologram, recorded through the HoloLens 2" width="560"><br>
+  <em>The 288,027-neuron CA1 model recorded through the HoloLens 2 (first 12 s of the supplementary video).</em>
 </p>
 
 <p align="center">
@@ -94,6 +99,11 @@ The logs of the runs reported in the paper are in `benchmark_logs`; `benchmark_l
 |---|---|---|
 | Workstation, single view | 1.52 ms | 446 FPS |
 | HoloLens 2 connected, stereo | 3.67 ms | 60 FPS (paced by the headset display) |
+
+<p align="center">
+  <img src="docs/performance.png" alt="GPU and CPU frame time against neuron count" width="520"><br>
+  <em>GPU and CPU main-thread time per frame on the workstation (cube mesh, static scene, single view).</em>
+</p>
 
 All measurements were taken in Unity Editor play mode on the workstation. Nothing was logged on the headset.
 
