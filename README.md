@@ -1,8 +1,13 @@
 # HoloNeV
 
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
-![Unity 2022.3 LTS](https://img.shields.io/badge/Unity-2022.3%20LTS-black.svg)
-![Platform: HoloLens 2](https://img.shields.io/badge/platform-HoloLens%202-lightgrey.svg)
+![Unity 2022.3 LTS](https://img.shields.io/badge/Unity-2022.3%20LTS-222222.svg?logo=unity&logoColor=white)
+![URP 14](https://img.shields.io/badge/URP-14.0-5a5a5a.svg)
+![OpenXR 1.10](https://img.shields.io/badge/OpenXR-1.10-8a2be2.svg)
+![MRTK 2.8.3](https://img.shields.io/badge/MRTK-2.8.3-0078d4.svg)
+![HoloLens 2](https://img.shields.io/badge/device-HoloLens%202-0078d4.svg)
+![C#](https://img.shields.io/badge/language-C%23-239120.svg)
+![Paper: under review](https://img.shields.io/badge/paper-under%20review-orange.svg)
 
 Mixed-reality visualisation of a full-scale mouse hippocampal CA1 model on Microsoft HoloLens 2.
 
