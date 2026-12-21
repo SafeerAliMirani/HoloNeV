@@ -3,14 +3,14 @@
 </p>
 
 <p align="center">
-  [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
-  ![Unity 2022.3 LTS](https://img.shields.io/badge/Unity-2022.3%20LTS-222222.svg?logo=unity&logoColor=white)
-  ![URP 14](https://img.shields.io/badge/URP-14.0-5a5a5a.svg)
-  ![OpenXR 1.10](https://img.shields.io/badge/OpenXR-1.10-8a2be2.svg)
-  ![MRTK 2.8.3](https://img.shields.io/badge/MRTK-2.8.3-0078d4.svg)
-  ![HoloLens 2](https://img.shields.io/badge/device-HoloLens%202-0078d4.svg)
-  ![C#](https://img.shields.io/badge/language-C%23-239120.svg)
-  ![Paper: under review](https://img.shields.io/badge/paper-under%20review-orange.svg)
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-blue.svg" alt="Licence: MIT"></a>
+  <img src="https://img.shields.io/badge/Unity-2022.3%20LTS-222222.svg?logo=unity&logoColor=white" alt="Unity 2022.3 LTS">
+  <img src="https://img.shields.io/badge/URP-14.0-5a5a5a.svg" alt="URP 14">
+  <img src="https://img.shields.io/badge/OpenXR-1.10-8a2be2.svg" alt="OpenXR 1.10">
+  <img src="https://img.shields.io/badge/MRTK-2.8.3-0078d4.svg" alt="MRTK 2.8.3">
+  <img src="https://img.shields.io/badge/device-HoloLens%202-0078d4.svg" alt="HoloLens 2">
+  <img src="https://img.shields.io/badge/language-C%23-239120.svg" alt="C#">
+  <img src="https://img.shields.io/badge/paper-under%20review-orange.svg" alt="Paper: under review">
 </p>
 
 <p align="center">
