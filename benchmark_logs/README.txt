@@ -1,4 +1,4 @@
-HoloNeV benchmark runs (captured by S. Solinas, RTX A5500 workstation, 2026-09-17)
+HoloNeV benchmark runs (RTX A5500 workstation, 17 September 2026)
 
 All runs were made with the application in Unity Editor play mode on the
 workstation. All values were logged on the workstation; nothing was logged on
@@ -6,7 +6,7 @@ the HoloLens 2 itself.
 
 summary_/frametimes_workstation_20260917_152513.csv
     Workstation only, no HoloLens, single view, VSync disabled.
-    -> Source for Table 3, Figure 7, Table 4 and Table A1 of the paper.
+    Source for Table 3, Figure 7, Table 4 and Table A1 of the paper.
 
 summary_/frametimes_workstation_20260917_154207.csv   (headset connected, run 1)
 summary_/frametimes_workstation_20260917_154804.csv   (headset connected, run 2)
@@ -17,7 +17,7 @@ summary_/frametimes_workstation_20260917_154804.csv   (headset connected, run 2)
     runs; the reason was not determined); the stereo configuration is visible in the 60 Hz
     pacing and in the higher GPU memory (up to about 233 MB against about 122 MB in
     the workstation-only run).
-    -> Source for Table 5 and Table A2 of the paper (Section 3.3).
+    Source for Table 5 and Table A2 of the paper (Section 3.3).
 
 Note: in the headset-connected runs a few rows have an invalid gpu_ms value
 (a very large number such as 5945689554.74) because the GPU counter did not

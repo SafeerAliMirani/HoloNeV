@@ -41,6 +41,7 @@ docs/                  figures shown on this page
 | Unity | 2022.3.20f1 (LTS) |
 | Render pipeline | URP 14.0.10, Direct3D 11 |
 | XR | OpenXR Plugin 1.10.0, Mixed Reality OpenXR Plugin 1.11.2, MRTK 2.8.3 |
+| Also in the manifest | MRTK3 core 3.0.0, standard assets 3.2.0 and tools 3.0.4, MRTK Graphics Tools 0.5.12 |
 | Other | CsvHelper 30.0.1 (included in `Assets/Plugins`) |
 | Headset | Microsoft HoloLens 2 with the Holographic Remoting Player |
 
@@ -55,7 +56,7 @@ The project was developed and measured on Windows 11 with an Intel Xeon W-2265, 
 To view the model on the HoloLens 2:
 
 1. Start the Holographic Remoting Player on the headset and note the IP address it shows.
-2. In Unity, open Edit > Project Settings > XR Plug-in Management > OpenXR and enable *Holographic Remoting for Play Mode*. Enter the IP address of the headset.
+2. In Unity, open Mixed Reality > Remoting > Holographic Remoting for Play Mode, enter the IP address of the headset and enable remoting.
 3. Press Play. The workstation and the headset must be on the same network; a 5 GHz WiFi link is recommended.
 
 ### Controls
@@ -63,8 +64,8 @@ To view the model on the HoloLens 2:
 | Key | Action |
 |---|---|
 | R | start or stop rotation (30 degrees per second) |
-| H | scale up (step 0.05, maximum 5.0) |
-| J | scale down (step 0.05, minimum 0.1) |
+| H | hold to scale up (0.05 per frame, maximum 5.0) |
+| J | hold to scale down (0.05 per frame, minimum 0.1) |
 
 Head movement changes the viewpoint. Hand tracking is not used in this version.
 
@@ -81,9 +82,11 @@ The values used in the paper are stored in the scene and take precedence over th
 
 ## Benchmark
 
-`PerformanceBenchmark.cs` is attached to the scene and starts when Play is pressed. Disable the component for normal use.
+`PerformanceBenchmark.cs` is attached to the scene. Press B in Play mode to start the sweep, which takes about four minutes. For unattended runs, tick *Auto Start* on the component, as was done for the measurements in the paper.
 
-The sweep covers six neuron counts (100, 1,000, 10,000, 50,000, 100,000 and 288,027), two instance meshes (cube and sphere) and three states (static, rotation and scaling). Each condition has a 1.5 s settle time, a 1 s warm-up and a 5 s measurement window. Frame time, CPU main-thread time, GPU time and GPU memory are read from the Unity `FrameTimingManager` and Profiler and written to `Application.persistentDataPath/Benchmark`. Frame Timing Stats must stay enabled in the Player settings.
+The sweep covers six neuron counts (100, 1,000, 10,000, 50,000, 100,000 and 288,027), two instance meshes (cube and sphere) and three states (static, rotation and scaling). Each condition has a 1.5 s settle time, a 1 s warm-up and a 5 s measurement window. Frame time is taken from `Time.unscaledDeltaTime`; CPU main-thread and GPU times come from the Unity `FrameTimingManager`, and GPU memory from the Profiler. Frame Timing Stats must stay enabled in the Player settings.
+
+Two CSV files are written per run to `Application.persistentDataPath/Benchmark` (on Windows, `%USERPROFILE%\AppData\LocalLow\UNISS\HoloNeV\Benchmark`): a per-frame file (mesh, neurons, state, frame, ms, fps, cpu_main_ms, gpu_ms) and a summary file with one row per condition (mean, median, standard deviation, 95th and 99th percentiles, 1% low, CPU, GPU and GPU memory).
 
 The logs of the runs reported in the paper are in `benchmark_logs`; `benchmark_logs/README.txt` lists which file belongs to which table. For the full dataset with the cube mesh:
 
@@ -102,7 +105,7 @@ All measurements were taken in Unity Editor play mode on the workstation. Nothin
 > A realistic morpho-anatomical connection strategy for modelling full-scale point-neuron microcircuits.
 > *Scientific Reports* 12, 13864 (2022). https://doi.org/10.1038/s41598-022-18024-y
 
-Any CSV file with the same four columns can be loaded by changing the file path on the `NeuronDataLoader` component. Only the CA1 file has been tested.
+Any CSV file with the same four columns can be loaded by changing the file path on the `NeuronDataLoader` component (relative to `Assets/`). Only the CA1 file has been tested.
 
 ## Citation
 

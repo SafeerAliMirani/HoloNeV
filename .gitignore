@@ -13,3 +13,7 @@ unity_project/[Uu]ser[Ss]ettings/
 *.pidb
 *.booproj
 .vs/
+unity_project/[Mm]emoryCaptures/
+.vscode/
+.idea/
+.DS_Store

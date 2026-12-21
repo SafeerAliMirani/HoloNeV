@@ -1,0 +1,11 @@
+* text=auto
+*.tgz binary
+*.dll binary
+*.jpg binary
+*.png binary
+*.pdf binary
+*.ttf binary
+*.otf binary
+*.asset text eol=lf
+*.unity text eol=lf
+*.meta text eol=lf

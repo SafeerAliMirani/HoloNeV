@@ -7,7 +7,7 @@ unity_project/Assets/Scripts, the shader and material in unity_project/Assets/Re
 the scene, the documentation and the benchmark logs.
 
 The following third-party components are redistributed unchanged under their own
-licences. The licence text of each package is included in the package itself.
+licences. The packages in unity_project/Packages/MixedReality include their licence text.
 
   Mixed Reality Toolkit 2.8.3 (foundation, extensions, standard assets, tools)
       unity_project/Packages/MixedReality
@@ -15,15 +15,15 @@ licences. The licence text of each package is included in the package itself.
 
   Mixed Reality OpenXR Plugin 1.11.2
       unity_project/Packages/MixedReality
-      Microsoft Corporation, see the licence file in the package
+      Microsoft Corporation, MIT licence
 
   MRTK Graphics Tools 0.5.12
       unity_project/Packages/MixedReality
       Microsoft Corporation, MIT licence
 
-  MRTK3 core, standard assets and tools
+  MRTK3 core 3.0.0, standard assets 3.2.0 and tools 3.0.4
       unity_project/Packages/MixedReality
-      Mixed Reality Toolkit Organization, BSD 3-Clause licence
+      Mixed Reality Toolkit Contributors, BSD 3-Clause licence
 
   MRTK shaders and generated assets
       unity_project/Assets/MRTK, unity_project/Assets/MixedRealityToolkit.Generated
@@ -31,7 +31,8 @@ licences. The licence text of each package is included in the package itself.
 
   CsvHelper 30.0.1
       unity_project/Assets/Plugins/CsvHelper.dll
-      Josh Close, MS-PL or Apache 2.0 licence
+      Josh Close, dual licensed under MS-PL and Apache 2.0
+      https://github.com/JoshClose/CsvHelper
 
   TextMesh Pro resources
       unity_project/Assets/TextMesh Pro

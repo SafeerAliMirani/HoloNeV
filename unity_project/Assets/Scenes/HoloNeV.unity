@@ -710,7 +710,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ffbbe1bdbfb450c4590dec3e9dcb1686, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  autoStart: 1
+  autoStart: 0
   startKey: 98
   neuronCounts: 64000000e80300001027000050c30000a08601001b650400
   settleSeconds: 1.5
