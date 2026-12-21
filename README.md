@@ -1,17 +1,42 @@
-# HoloNeV
+<p align="center">
+  <img src="docs/banner.png" alt="HoloNeV: full-scale mouse hippocampal CA1 in mixed reality" width="100%">
+</p>
 
-[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
-![Unity 2022.3 LTS](https://img.shields.io/badge/Unity-2022.3%20LTS-222222.svg?logo=unity&logoColor=white)
-![URP 14](https://img.shields.io/badge/URP-14.0-5a5a5a.svg)
-![OpenXR 1.10](https://img.shields.io/badge/OpenXR-1.10-8a2be2.svg)
-![MRTK 2.8.3](https://img.shields.io/badge/MRTK-2.8.3-0078d4.svg)
-![HoloLens 2](https://img.shields.io/badge/device-HoloLens%202-0078d4.svg)
-![C#](https://img.shields.io/badge/language-C%23-239120.svg)
-![Paper: under review](https://img.shields.io/badge/paper-under%20review-orange.svg)
+<p align="center">
+  [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+  ![Unity 2022.3 LTS](https://img.shields.io/badge/Unity-2022.3%20LTS-222222.svg?logo=unity&logoColor=white)
+  ![URP 14](https://img.shields.io/badge/URP-14.0-5a5a5a.svg)
+  ![OpenXR 1.10](https://img.shields.io/badge/OpenXR-1.10-8a2be2.svg)
+  ![MRTK 2.8.3](https://img.shields.io/badge/MRTK-2.8.3-0078d4.svg)
+  ![HoloLens 2](https://img.shields.io/badge/device-HoloLens%202-0078d4.svg)
+  ![C#](https://img.shields.io/badge/language-C%23-239120.svg)
+  ![Paper: under review](https://img.shields.io/badge/paper-under%20review-orange.svg)
+</p>
 
-Mixed-reality visualisation of a full-scale mouse hippocampal CA1 model on Microsoft HoloLens 2.
+<p align="center">
+  <a href="#getting-started">Getting started</a> ·
+  <a href="#controls">Controls</a> ·
+  <a href="#benchmark">Benchmark</a> ·
+  <a href="#data">Data</a> ·
+  <a href="#citation">Citation</a>
+</p>
 
-HoloNeV reads the 288,027 soma positions of the CA1 scaffold model from a CSV file, draws them on a workstation GPU with indirect instancing (one `DrawMeshInstancedIndirect` call per eye), and streams the rendered frames to the headset through Holographic Remoting. The model appears as a hologram anchored in the room, and the user can walk around it.
+HoloNeV shows a full-scale model of the mouse hippocampal CA1 region as a hologram on Microsoft HoloLens 2. It reads the 288,027 soma positions of the model from a CSV file, draws them on a workstation GPU with indirect instancing (one `DrawMeshInstancedIndirect` call per eye), and streams the rendered frames to the headset through Holographic Remoting. The hologram stays anchored in the room, so the user can walk around it.
+
+<table align="center">
+  <tr>
+    <td align="center"><b>288,027</b><br><sub>neurons in one hologram</sub></td>
+    <td align="center"><b>1.52 ms</b><br><sub>GPU time per frame, single view</sub></td>
+    <td align="center"><b>3.67 ms</b><br><sub>GPU time per frame, stereo</sub></td>
+    <td align="center"><b>60 FPS</b><br><sub>with the headset connected</sub></td>
+    <td align="center"><b>3.46 MB</b><br><sub>position data on the GPU</sub></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/demo.gif" alt="Walking around the CA1 hologram, recorded through the HoloLens 2" width="600"><br>
+  <em>The CA1 model recorded through the HoloLens 2 (first 12 s of the supplementary video).</em>
+</p>
 
 This repository contains the Unity project, the position file and the benchmark logs used in:
 
@@ -19,14 +44,20 @@ This repository contains the Unity project, the position file and the benchmark 
 > HoloNeV: Interactive Mixed-Reality Visualisation of a Full-Scale Mouse Hippocampal CA1 Point Cloud.
 > Submitted to *Electronics* (MDPI), 2026.
 
-<p align="center">
-  <img src="docs/demo.gif" alt="Walking around the CA1 hologram, recorded through the HoloLens 2" width="560"><br>
-  <em>The 288,027-neuron CA1 model recorded through the HoloLens 2 (first 12 s of the supplementary video).</em>
-</p>
+## How it works
 
-<p align="center">
-  <img src="docs/pipeline.png" alt="HoloNeV data pipeline" width="820">
-</p>
+```mermaid
+flowchart LR
+    A["network.csv<br/>ID, X, Y, Z in µm"] --> B["NeuronDataLoader<br/>centre and scale"]
+    B --> C["NeuronRenderer<br/>GPU position buffer"]
+    C --> D["Indirect instancing<br/>one draw call per eye"]
+    D -- "rendered frames" --> E["Holographic Remoting<br/>5 GHz WiFi"]
+    E --> F["HoloLens 2<br/>see-through display"]
+    F -. "head pose" .-> D
+    K["Keyboard<br/>R, H, J"] --> C
+```
+
+All rendering runs on the workstation. The headset decodes and displays the frames and sends the head pose back.
 
 ## Repository layout
 
@@ -73,9 +104,9 @@ To view the model on the HoloLens 2:
 
 | Key | Action |
 |---|---|
-| R | start or stop rotation (30 degrees per second) |
-| H | hold to scale up (0.05 per frame, maximum 5.0) |
-| J | hold to scale down (0.05 per frame, minimum 0.1) |
+| <kbd>R</kbd> | start or stop rotation (30 degrees per second) |
+| <kbd>H</kbd> | hold to scale up (0.05 per frame, maximum 5.0) |
+| <kbd>J</kbd> | hold to scale down (0.05 per frame, minimum 0.1) |
 
 Head movement changes the viewpoint. Hand tracking is not used in this version.
 
@@ -92,7 +123,7 @@ The values used in the paper are stored in the scene and take precedence over th
 
 ## Benchmark
 
-`PerformanceBenchmark.cs` is attached to the scene. Press B in Play mode to start the sweep, which takes about four minutes. For unattended runs, tick *Auto Start* on the component, as was done for the measurements in the paper.
+`PerformanceBenchmark.cs` is attached to the scene. Press <kbd>B</kbd> in Play mode to start the sweep, which takes about four minutes. For unattended runs, tick *Auto Start* on the component, as was done for the measurements in the paper.
 
 The sweep covers six neuron counts (100, 1,000, 10,000, 50,000, 100,000 and 288,027), two instance meshes (cube and sphere) and three states (static, rotation and scaling). Each condition has a 1.5 s settle time, a 1 s warm-up and a 5 s measurement window. Frame time is taken from `Time.unscaledDeltaTime`; CPU main-thread and GPU times come from the Unity `FrameTimingManager`, and GPU memory from the Profiler. Frame Timing Stats must stay enabled in the Player settings.
 
